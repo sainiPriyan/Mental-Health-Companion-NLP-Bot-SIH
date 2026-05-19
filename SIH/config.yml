@@ -1,0 +1,49 @@
+language: en
+
+pipeline:
+  - name: WhitespaceTokenizer
+  - name: RegexFeaturizer
+  - name: LexicalSyntacticFeaturizer
+
+  # Word-level n-grams (default analyzer)
+  - name: CountVectorsFeaturizer
+    # optional config can remain default
+
+  # Char n-grams help with short phrases, typos
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 1
+    max_ngram: 4
+
+  # DIET for intents + entity classification (primary intent classifier)
+  - name: DIETClassifier
+    epochs: 60                # lowered for faster iterations; increase if you have lots of data
+    constrain_similarities: true
+
+  - name: EntitySynonymMapper
+
+  # ResponseSelector (if you plan to use any retrieval responses)
+  - name: ResponseSelector
+    epochs: 30                # lowered; increase if using many retrieval QA pairs
+    constrain_similarities: true
+
+  # Fallback classifier: triggers nlu_fallback intent on low confidence/ambiguity
+  - name: FallbackClassifier
+    threshold: 0.30
+    ambiguity_threshold: 0.10
+
+policies:
+  - name: MemoizationPolicy
+    max_history: 5
+
+  - name: RulePolicy
+    core_fallback_threshold: 0.30
+    core_fallback_action_name: "action_default_fallback"
+    enable_fallback_prediction: True
+
+  - name: TEDPolicy
+    max_history: 7
+    epochs: 100                # lowered to speed up training; increase with more data
+    constrain_similarities: true
+
+assistant_id: 20250904-231448-stable-debt

@@ -1,0 +1,192 @@
+version: "3.1"
+
+stories:
+
+- story: Handle general conversation with LLM
+  steps:
+    - intent: affirm
+    - action: action_llm_chat
+
+- story: Handle deny with LLM
+  steps:
+    - intent: deny
+    - action: action_llm_chat
+
+- story: Handle casual conversations with LLM
+  steps:
+    - intent: ask_name
+    - action: action_llm_chat
+
+- story: Handle coping / exercises with LLM
+  steps:
+    - intent: ask_breathing_exercise
+    - action: action_llm_chat
+    - intent: ask_coping_technique
+    - action: action_llm_chat
+    - intent: ask_mindfulness
+    - action: action_llm_chat
+
+- story: Handle resources & info with LLM
+  steps:
+    - intent: ask_resources
+    - action: action_llm_chat
+    - intent: ask_capabilities
+    - action: action_llm_chat
+    - intent: ask_contact_counselor
+    - action: action_llm_chat
+    - intent: ask_for_help_general
+    - action: action_llm_chat
+
+# # Keep booking stories explicit
+# - story: Book a counseling session
+#   steps:
+#     - intent: book_session
+#     - action: utter_ask_booking_time
+#     - intent: inform_name
+#     - slot_was_set:
+#         - appointment_datetime: true
+#     - action: utter_confirm_booking
+
+
+- story: Catch-all handled by LLM
+  steps:
+    - intent: short_vent
+    - action: action_llm_chat
+    - intent: side_effects_report
+    - action: action_llm_chat
+    - intent: support_request
+    - action: action_llm_chat
+    - intent: thanks
+    - action: action_llm_chat
+    - intent: timezone_info
+    - action: action_llm_chat
+    - intent: user_feedback_negative
+    - action: action_llm_chat
+    - intent: user_feedback_positive
+    - action: action_llm_chat
+    - intent: accessibility_needs
+    - action: action_llm_chat
+    - intent: appointment_reminder_optin
+    - action: action_llm_chat
+    - intent: ask_breathing_exercise
+    - action: action_llm_chat
+    - intent: ask_capabilities
+    - action: action_llm_chat
+    - intent: ask_contact_counselor
+    - action: action_llm_chat
+    - intent: ask_coping_technique
+    - action: action_llm_chat
+    - intent: ask_for_help_general
+    - action: action_llm_chat
+    - intent: ask_medication_info
+    - action: action_llm_chat
+    - intent: ask_name
+    - action: action_llm_chat
+    - intent: behavioral_activation
+    - action: action_llm_chat
+    - intent: bot_challenge
+    - action: action_llm_chat
+    - intent: bug_report
+    - action: action_llm_chat
+    - intent: cbt_thought_challenge
+    - action: action_llm_chat
+    - intent: change_name
+    - action: action_llm_chat
+    - intent: clarification
+    - action: action_llm_chat
+    - intent: consent_share
+    - action: action_llm_chat
+    - intent: cultural_concern
+    - action: action_llm_chat
+    - intent: delete_data
+    - action: action_llm_chat
+    - intent: deny
+    - action: action_llm_chat
+    - intent: export_conversation
+    - action: action_llm_chat
+    - intent: faith_or_spiritual_support
+    - action: action_llm_chat
+    - intent: family_issues
+    - action: action_llm_chat
+    - intent: gender_identity_discussion
+    - action: action_llm_chat
+    - intent: group_support_interest
+    - action: action_llm_chat
+    - intent: housing_issue
+    - action: action_llm_chat
+    - intent: how_are_you
+    - action: action_llm_chat
+    - intent: legal_concern
+    - action: action_llm_chat
+    - intent: long_vent
+    - action: action_llm_chat
+    - intent: medication_adherence
+    - action: action_llm_chat
+    - intent: mood_journaling
+    - action: action_llm_chat
+    - intent: multilingual_request
+    - action: action_llm_chat
+    - intent: out_of_scope_inappropriate
+    - action: action_llm_chat
+    - intent: prefer_contact_method
+    - action: action_llm_chat
+    - intent: privacy_question
+    - action: action_llm_chat
+    - intent: pronoun_update
+    - action: action_llm_chat
+    - intent: provide_contact
+    - action: action_llm_chat
+    - intent: relapse_warning
+    - action: action_llm_chat
+    - intent: relationship_issues
+    - action: action_llm_chat
+    - intent: repeat_request
+    - action: action_llm_chat
+    - intent: report_achievement
+    - action: action_llm_chat
+    - intent: report_anger_irritability
+    - action: action_llm_chat
+    - intent: report_anhedonia
+    - action: action_llm_chat
+    - intent: report_dissociation
+    - action: action_llm_chat
+    - intent: report_eating_disorder_body_image
+    - action: action_llm_chat
+    - intent: report_feeling_academic_stress
+    - action: action_llm_chat
+    - intent: report_feeling_anxious
+    - action: action_llm_chat
+    - intent: report_feeling_financial_stress
+    - action: action_llm_chat
+    - intent: report_feeling_future_anxiety
+    - action: action_llm_chat
+    - intent: report_feeling_general
+    - action: action_llm_chat
+    - intent: report_feeling_health_lifestyle
+    - action: action_llm_chat
+    - intent: report_feeling_low_motivation
+    - action: action_llm_chat
+    - intent: report_feeling_positive
+    - action: action_llm_chat
+    - intent: report_feeling_social_lonely
+    - action: action_llm_chat
+    - intent: report_feeling_worthless
+    - action: action_llm_chat
+    - intent: report_guilt_shame
+    - action: action_llm_chat
+    - intent: report_imposter_syndrome
+    - action: action_llm_chat
+    - intent: report_social_withdrawal
+    - action: action_llm_chat
+    - intent: report_substance_abuse
+    - action: action_llm_chat
+    - intent: report_trauma_flashbacks
+    - action: action_llm_chat
+    - intent: revoke_consent
+    - action: action_llm_chat
+    - intent: safety_plan_interest
+    - action: action_llm_chat
+    - intent: schedule_confirm
+    - action: action_llm_chat
+    - intent: sexual_orientation_discussion
+    - action: action_llm_chat

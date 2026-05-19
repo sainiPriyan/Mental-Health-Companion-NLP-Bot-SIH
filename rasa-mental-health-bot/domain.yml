@@ -1,0 +1,104 @@
+# Domain definition for Mental Health Companionship Bot
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - mood_check
+  - feeling_stressed
+  - feeling_anxious
+  - feeling_overwhelmed
+  - academic_pressure
+  - social_anxiety
+  - sleep_issues
+  - ask_for_help
+  - crisis_support
+  - study_tips
+  - relaxation_techniques
+  - bot_challenge
+
+entities:
+  - mood
+  - stress_level
+  - academic_subject
+  - time_period
+
+slots:
+  current_mood:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: mood
+  stress_level:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: stress_level
+
+responses:
+  utter_greet:
+  - text: "Hi there! I'm here to support you through your academic journey. How are you feeling today?"
+  - text: "Hello! I'm your mental health companion. What's on your mind?"
+
+  utter_goodbye:
+  - text: "Take care of yourself! Remember, it's okay to ask for help when you need it."
+  - text: "Goodbye! I'm always here when you need someone to talk to."
+
+  utter_mood_check:
+  - text: "How would you describe your mood right now? Are you feeling okay?"
+  - text: "I'd like to check in with you. How are you feeling emotionally today?"
+
+  utter_stress_support:
+  - text: "I understand you're feeling stressed. That's completely normal for students. Would you like to talk about what's causing the stress?"
+  - text: "Stress is a common experience in academic life. Let's work through this together. What's been weighing on your mind?"
+
+  utter_anxiety_support:
+  - text: "Anxiety can be really challenging. You're not alone in feeling this way. Would you like some techniques to help manage these feelings?"
+  - text: "I hear that you're feeling anxious. Many students experience this. Let's explore some ways to help you feel more grounded."
+
+  utter_academic_pressure:
+  - text: "Academic pressure can feel overwhelming. Remember, your worth isn't defined by your grades. What specific academic challenges are you facing?"
+  - text: "I understand the pressure you're under. Let's break down what's causing stress and find manageable steps forward."
+
+  utter_crisis_resources:
+  - text: "If you're having thoughts of self-harm or suicide, please reach out to a crisis hotline immediately: National Suicide Prevention Lifeline: 988. You can also contact your campus counseling center."
+  - text: "Your safety is the priority. Please contact emergency services (911) or a crisis hotline if you're in immediate danger. Campus counseling services are also available 24/7."
+
+  utter_study_tips:
+  - text: "Here are some study techniques that might help: 1) Break tasks into smaller chunks, 2) Use the Pomodoro technique (25 min study, 5 min break), 3) Find a quiet study space, 4) Take regular breaks."
+  - text: "Effective studying is about quality, not just quantity. Try active recall, spaced repetition, and don't forget to take care of your physical needs too."
+
+  utter_relaxation_techniques:
+  - text: "Let's try some relaxation techniques: 1) Deep breathing (4 counts in, hold for 4, out for 4), 2) Progressive muscle relaxation, 3) Mindfulness meditation, 4) Gentle stretching."
+  - text: "Here's a quick grounding technique: Name 5 things you can see, 4 things you can touch, 3 things you can hear, 2 things you can smell, and 1 thing you can taste."
+
+  utter_professional_help:
+  - text: "While I'm here to support you, please remember that I'm not a replacement for professional mental health care. Your campus likely has counseling services available."
+  - text: "If you're struggling significantly, please consider reaching out to a counselor or therapist. Many universities offer free or low-cost mental health services."
+
+  utter_iamabot:
+  - text: "I'm a mental health companion bot designed to provide support and resources for students. I'm here to listen and help, but I'm not a replacement for professional care."
+
+  utter_default:
+  - text: "I'm not sure I understand. Could you tell me more about how you're feeling or what you need support with?"
+  - text: "I want to help you, but I need a bit more information. What's going on that I can support you with?"
+
+actions:
+  - action_get_gemini_response
+  - action_mood_tracking
+  - action_crisis_assessment
+  - validate_mood_form
+
+forms:
+  mood_form:
+    required_slots:
+    - current_mood
+    - stress_level
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

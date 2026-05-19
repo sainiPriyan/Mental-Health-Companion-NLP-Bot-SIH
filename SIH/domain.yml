@@ -1,0 +1,192 @@
+version: "3.1"
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - thanks
+  - report_feeling_worthless
+  - report_anhedonia
+  - report_feeling_general
+  - report_feeling_anxious
+  - report_feeling_academic_stress
+  - report_feeling_social_lonely
+  - report_feeling_low_motivation
+  - report_feeling_financial_stress
+  - report_feeling_future_anxiety
+  - report_feeling_health_lifestyle
+  - family_issues
+  - relationship_issues
+  - housing_issue
+  - report_imposter_syndrome
+  - report_eating_disorder_body_image
+  - report_substance_abuse
+  - report_trauma_flashbacks
+  - report_dissociation
+  - report_social_withdrawal
+  - report_anger_irritability
+  - report_guilt_shame
+  - report_feeling_positive
+  - report_achievement
+  - ask_for_help_general
+  - ask_resources
+  - ask_contact_counselor
+  - ask_medication_info
+  - group_support_interest
+  - ask_coping_technique
+  - ask_breathing_exercise
+  - ask_mindfulness
+  - cbt_thought_challenge
+  - behavioral_activation
+  - mood_journaling
+  - book_session
+  - cancel_session
+  - schedule_confirm
+  - appointment_reminder_optin
+  - ask_name
+  - how_are_you
+  - ask_capabilities
+  - bot_challenge
+  - inform_name
+  - change_name
+  - pronoun_update
+  - provide_contact
+  - prefer_contact_method
+  - export_conversation
+  - delete_data
+  - privacy_question
+  - consent_share
+  - revoke_consent
+  - clarification
+  - repeat_request
+  - user_feedback_positive
+  - user_feedback_negative
+  - bug_report
+  - long_vent
+  - short_vent
+  - casual_chat
+  - joke_request
+  - gender_identity_discussion
+  - sexual_orientation_discussion
+  - cultural_concern
+  - faith_or_spiritual_support
+  - profanity
+  - abusive_language
+  - out_of_scope_inappropriate
+  - intent_crisis
+  - suicidal_ideation_plan
+  - panic_attack
+  - request_human_handoff
+  - contact_emergency_service
+  - accessibility_needs
+  - legal_concern
+  - medication_adherence
+  - multilingual_request
+  - relapse_warning
+  - safety_plan_interest
+  - side_effects_report
+  - timezone_info
+  - support_request
+
+
+entities:
+  - name
+  - mood
+  - phone
+  - email
+  - datetime
+
+slots:
+  user_name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: name
+      - type: from_text
+
+  mood:
+    type: categorical
+    influence_conversation: false
+    values:
+      - happy
+      - sad
+      - anxious
+      - angry
+      - neutral
+    mappings:
+      - type: from_entity
+        entity: mood
+      - type: from_text
+
+  contact_phone:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: phone
+      - type: from_text
+
+  contact_email:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: email
+      - type: from_text
+
+  appointment_datetime:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: datetime
+      - type: from_text
+
+responses:
+  # --- profile ---
+  utter_ask_name:
+    - text: "What should I call you?"
+
+  # --- crisis & escalation (MUST stay safe & static) ---
+  utter_crisis_safe:
+    - text: "I’m really sorry you’re feeling this way. If you are in immediate danger, please call emergency services now. If you're on campus, contact: +91-99113-40423. Would you like me to notify campus support or share counselor contact details?"
+
+  utter_provide_emergency_numbers:
+    - text: "If this is an emergency, call local emergency services immediately. Campus helpline: +91-99113-40423."
+
+  utter_human_handoff_confirm:
+    - text: "I can connect you to a human counselor. Do you give permission to share this chat with campus support?"
+
+  utter_guide_grounding_exercise:
+    - text: "Let's try a grounding exercise: name 5 things you can see, 4 things you can touch, 3 things you can hear, 2 things you can smell, 1 thing you can taste. Tell me when you're ready."
+
+  # --- moderation ---
+  utter_profanity_deescalate:
+    - text: "I hear that you're upset. I'm here to listen — would you like to tell me what's making you feel this way?"
+
+  utter_profanity_response:
+    - text: "I want to keep this conversation safe. If you're angry, I'm here to talk about it."
+
+  utter_abusive_response:
+    - text: "I'm here to help. If you continue to use abusive language I may pause the conversation. Want to talk about what's behind this anger?"
+
+  # --- OOS ---
+  utter_out_of_scope:
+    - text: "I can't help with that. If you need help with something else, let me know."
+
+actions:
+  - action_llm_chat
+  - action_handle_crisis
+  - action_save_name
+  - action_guide_grounding_exercise
+  - action_human_handoff
+  - action_provide_emergency_numbers
+  - action_handle_abuse
+
+forms: {}

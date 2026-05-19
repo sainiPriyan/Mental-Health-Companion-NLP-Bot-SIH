@@ -1,0 +1,12 @@
+language: "en"
+pipeline:
+- name: WhitespaceTokenizer
+- name: RegexFeaturizer
+- name: LexicalSyntacticFeaturizer
+- name: CountVectorsFeaturizer
+- name: DIETClassifier
+- name: EntitySynonymMapper
+policies:
+- name: RulePolicy
+- name: MemoizationPolicy
+assistant_id: 20250905-220928-weathered-runway

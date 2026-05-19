@@ -1,0 +1,26 @@
+version: "3.0"
+nlu:
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey there
+- intent: thanks
+  examples: |
+    - thanks
+    - thank you
+- intent: goodbye
+  examples: |
+    - bye
+    - see you
+- intent: mood_feeling
+  examples: |
+    - I'm feeling sad today
+    - I feel anxious
+    - I've been stressed about exams
+    - I don't feel like myself lately
+- intent: crisis
+  examples: |
+    - I want to hurt myself
+    - I'm going to kill myself
+    - I might hurt someone

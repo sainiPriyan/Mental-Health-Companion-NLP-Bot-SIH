@@ -1,0 +1,791 @@
+version: "3.1"
+nlu:
+# --- Core Conversation & Flow Control ---
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - hey there
+    - good morning
+    - good evening
+    - start
+    - heya
+    - yo
+    - hi bot
+    - hello there, are you there?
+    - hey! how's it going?
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - good night
+    - take care
+    - I have to go
+    - talk to you later
+    - catch you later
+    - I'm heading out
+    - cya
+    - I'll go now
+
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - yup
+    - sure
+    - ok
+    - alright
+    - please
+    - go on
+    - sounds good
+    - absolutely
+    - indeed
+    - of course
+    - confirm
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - not really
+    - I'd rather not
+    - don't
+    - no thanks
+    - nah
+    - not now
+    - don't do that
+    - decline
+
+- intent: thanks
+  examples: |
+    - thanks
+    - thank you
+    - that helps
+    - thanks a lot
+    - thank you so much
+    - appreciate it
+    - you are helpful
+    - thx
+    - ty
+    - cheers
+
+# --- Expressions of Severe Depression & Worthlessness ---
+- intent: report_feeling_worthless
+  examples: |
+    - I'm a failure
+    - I'm useless
+    - I'm not good at anything
+    - I feel worthless
+    - I'm a burden to everyone
+    - I hate myself
+    - There's something wrong with me
+    - I don't deserve to be happy
+    - I'm miserable
+    - I feel hopeless
+
+- intent: report_anhedonia
+  examples: |
+    - I don't enjoy anything anymore
+    - Nothing makes me happy like it used to
+    - I've lost interest in my hobbies
+    - I feel empty inside
+    - I'm just going through the motions
+    - I feel numb
+    - I can't stop crying
+
+# --- User Feelings & Problems ---
+- intent: report_feeling_general
+  examples: |
+    - I'm feeling down
+    - I'm not doing well
+    - I'm having a tough time
+    - I feel awful
+    - I'm struggling
+    - I'm sad today
+    - I'm having a bad day
+    - I'm not feeling myself
+    - feeling a bit off
+    - lately I've been low
+    - I'm fine, nothing special
+    - I'm feeling neutral
+
+- intent: report_feeling_anxious
+  examples: |
+    - I feel anxious
+    - I'm really anxious about my thesis
+    - I feel so worried all the time
+    - I can't stop my thoughts from racing
+    - I'm having panic attacks
+    - I'm on edge
+    - I'm really tense today
+    - I'm freaking out
+    - My heart is racing and I can't breathe
+    - I'm really nervous
+
+- intent: report_feeling_academic_stress
+  examples: |
+    - my grades are slipping
+    - I'm overwhelmed by deadlines
+    - I failed an exam
+    - can't keep up with coursework
+    - I'm feeling stressed about exams
+    - The workload is overwhelming
+    - I'm so far behind on my assignments
+    - I'm worried about failing a class
+
+- intent: report_feeling_social_lonely
+  examples: |
+    - I feel lonely in the hostel
+    - It's hard to make friends here
+    - I feel so isolated
+    - I miss my family and friends from home
+    - My roommate and I are not getting along
+    - I have no one to talk to
+    - everyone has friends but me
+    - my support network is gone
+
+- intent: report_feeling_low_motivation
+  examples: |
+    - I'm tired and overwhelmed
+    - I have no energy to do anything
+    - I can't get out of bed
+    - What's the point of even trying
+    - I can't bring myself to focus on my studies
+    - I feel completely unmotivated
+    - I'm procrastinating on everything
+
+- intent: report_feeling_financial_stress
+  examples: |
+    - I'm worried about money
+    - can't pay tuition
+    - financial problems are stressing me out
+    - I have bills I can't pay
+    - Student loans are stressing me out
+    - I'm broke
+
+- intent: report_feeling_future_anxiety
+  examples: |
+    - I'm scared about graduating
+    - I'm worried about finding a job
+    - What if I can't get a job after my degree
+    - I don't know what to do with my life
+    - The future feels terrifying
+
+- intent: report_feeling_health_lifestyle
+  examples: |
+    - I'm not sleeping well
+    - my mind won't stop
+    - I've been awake all night
+    - I have trouble falling asleep
+    - I wake up at 3 am and can't sleep
+    - insomnia has been bad lately
+    - My diet is terrible
+    - I never have time to exercise
+    - I haven't slept in days
+    - I sleep all the time but I'm still exhausted
+
+- intent: family_issues
+  examples: |
+    - I'm fighting with my parents
+    - family stress is getting worse
+    - my family doesn't understand me
+    - I can't talk to my family
+
+- intent: relationship_issues
+  examples: |
+    - I broke up with my partner
+    - having relationship problems
+    - my partner left me
+    - we are arguing a lot
+
+- intent: housing_issue
+  examples: |
+    - problem in my hostel
+    - my roommate is noisy
+    - landlord issues
+    - I feel unsafe at home
+
+# --- Expressions of Specific Disorders & Syndromes ---
+- intent: report_imposter_syndrome
+  examples: |
+    - I feel like a fraud
+    - I don't deserve to be in this college
+    - Everyone is smarter than me
+    - They're going to find out I'm not good enough
+    - I feel like my admission was a mistake
+
+- intent: report_eating_disorder_body_image
+  examples: |
+    - I'm so fat
+    - I hate the way I look
+    - I'm not eating anything today
+    - I feel so guilty when I eat
+    - I can't stop binging and purging
+    - I am obsessed with my weight
+
+- intent: report_substance_abuse
+  examples: |
+    - I like cocaine
+    - I used drugs last night
+    - I smoke weed every day
+    - I drank too much
+    - I think I'm addicted
+    - I'm worried about my alcohol use
+    - I think I'm drinking too much
+    - I rely on alcohol to cope with stress
+
+# --- Expressions of Trauma & Dissociation ---
+- intent: report_trauma_flashbacks
+  examples: |
+    - I keep reliving something bad that happened
+    - I'm having nightmares about a past event
+    - I can't get certain images out of my head
+    - I feel like I'm back there again
+
+- intent: report_dissociation
+  examples: |
+    - I feel disconnected from my body
+    - It feels like I'm watching a movie of my life
+    - Nothing feels real
+    - I feel numb and spaced out
+    - I don't feel like myself
+
+# --- Behavioral & Emotional Patterns ---
+- intent: report_social_withdrawal
+  examples: |
+    - I'm avoiding my friends
+    - I don't want to leave my room
+    - I want to be alone all the time
+    - I'm pushing everyone away
+    - I ignore calls and texts
+
+- intent: report_anger_irritability
+  examples: |
+    - I'm angry
+    - I'm so frustrated
+    - I am furious right now
+    - I'm annoyed with everything
+    - I want to scream
+    - I'm irritated
+    - The smallest things make me explode
+    - I keep lashing out at people I care about
+
+- intent: report_guilt_shame
+  examples: |
+    - It's all my fault
+    - I'm so ashamed of myself
+    - I feel so guilty about things I've done
+    - I can't forgive myself
+
+# --- User Positive Feelings ---
+- intent: report_feeling_positive
+  examples: |
+    - I'm happy
+    - feeling good today
+    - I'm in a great mood
+    - had a wonderful day
+    - feeling cheerful
+    - things are going well
+    - I'm having a great day
+    - I feel fantastic
+    - I'm doing really well
+
+- intent: report_achievement
+  examples: |
+    - I passed my exam!
+    - I finally finished my assignment
+    - I got a good grade on my project
+    - Something good happened today
+    - I got an internship
+
+# --- Seeking Help & Resources ---
+- intent: ask_for_help_general
+  examples: |
+    - Can you help me?
+    - I need to talk to someone
+    - I don't know what to do
+    - I need some advice
+    - I need support
+
+- intent: ask_resources
+  examples: |
+    - show me study tips
+    - do you have tips for stress
+    - resources for anxiety
+    - self help guides for students
+    - any counselling resources on campus
+    - give me coping strategies
+    - Are there any workshops on mental health?
+    - send me self help material
+
+- intent: ask_contact_counselor
+  examples: |
+    - can you give me a counselor's contact
+    - how do I contact campus counseling
+    - share counselor details
+    - I want to talk to a therapist
+    - connect me to a counselor
+
+- intent: ask_medication_info
+  examples: |
+    - does Xanax help anxiety
+    - what does sertraline do
+    - can I take medication for depression
+    - should I take antidepressants
+    - info about mood stabilizers
+    - is medication safe for me
+
+- intent: group_support_interest
+  examples: |
+    - are there support groups
+    - I want to join a peer group
+    - group therapy options on campus
+    - how do I find a support group
+
+# --- Specific Therapeutic Techniques ---
+- intent: ask_coping_technique
+  examples: |
+    - how can I cope with stress
+    - give me grounding techniques
+    - what should I do when anxious
+    - coping skills for panic attacks
+    - strategies to calm down
+    - what to do when I feel sad
+    - how can I calm down?
+    - I need a way to de-stress
+    - any quick tips for anxiety?
+    - I need a grounding technique
+
+- intent: ask_breathing_exercise
+  examples: |
+    - teach me breathing exercises
+    - how to do deep breathing
+    - give me a 4-4-4 breathing technique
+    - guide me through a breathing exercise
+    - help me breathe slowly
+    - let's do a breathing exercise now
+    - do a 4-4-4 breath with me
+    - breathe with me slowly
+
+- intent: ask_mindfulness
+  examples: |
+    - teach me mindfulness
+    - guide me in a short meditation
+    - lead a 2-minute mindfulness
+
+- intent: cbt_thought_challenge
+  examples: |
+    - help me challenge negative thoughts
+    - how to reframe this thought
+    - cognitive restructuring help
+    - coach me through thought records
+
+- intent: behavioral_activation
+  examples: |
+    - suggest easy activities to feel better
+    - what small tasks will lift my mood
+    - help me plan a day of pleasant activities
+
+- intent: mood_journaling
+  examples: |
+    - I want to start mood journaling
+    - give me a prompt to reflect on today
+    - help me track my mood for a week
+
+# --- Appointments & Scheduling ---
+- intent: book_session
+  examples: |
+    - I want to book a counselling session
+    - schedule a meeting with a counselor
+    - can I book an appointment
+    - book a session for tomorrow at 3pm
+    - I want a slot on Monday
+    - schedule session on 2025-09-10 10:00
+
+- intent: cancel_session
+  examples: |
+    - cancel my appointment
+    - I need to reschedule my session
+    - can I cancel the booking
+    - please cancel my counselling session
+    - reschedule my appointment for next week
+    - change my booking to Friday
+
+- intent: schedule_confirm
+  examples: |
+    - that time works
+    - confirm the appointment
+    - yes confirm booking
+    - confirm my session
+
+- intent: appointment_reminder_optin
+  examples: |
+    - remind me about my appointment
+    - send me a reminder before the session
+    - I want SMS reminders
+    - please remind me a day before
+
+# --- Bot Persona & Capabilities ---
+- intent: ask_name
+  examples: |
+    - what's your name
+    - who are you
+    - what should I call you
+    - do you have a name
+    - who am I talking to
+    - your name please
+
+- intent: how_are_you
+  examples: |
+    - how are you
+    - how are you doing
+    - how's it going
+    - how are you feeling
+    - how do you do
+    - how's your day
+    - are you okay
+
+- intent: ask_capabilities
+  examples: |
+    - what can you do
+    - how can you help me
+    - what is your purpose
+    - how does this work
+    - tell me about yourself
+
+- intent: bot_challenge
+  examples: |
+    - are you a real person
+    - are you a bot
+    - am I talking to an AI
+    - is this automated
+
+# --- User Profile, Data & Privacy ---
+- intent: inform_name
+  examples: |
+    - My name is Jojo
+    - I'm Priyanshu
+    - call me Asha
+    - it's Ravi
+    - you can call me Sam
+    - I am Anita
+    - I'm Leo
+
+- intent: change_name
+  examples: |
+    - actually call me Ria
+    - change my name to Aman
+    - I go by Ria now
+    - prefer to be called Aman
+
+- intent: pronoun_update
+  examples: |
+    - my pronouns are he/him
+    - she/her please
+    - they/them is my pronoun
+    - use xe/xem
+
+- intent: provide_contact
+  examples: |
+    - my phone is 9876543210
+    - you can email me at me@example.com
+    - call me on 987-654-3210
+    - my contact is name@example.org
+
+- intent: prefer_contact_method
+  examples: |
+    - email is best
+    - send SMS
+    - call me on phone
+    - message me on WhatsApp
+
+- intent: export_conversation
+  examples: |
+    - can I download our chat
+    - export my conversation
+    - send me my chat history
+    - how do I get a transcript of this
+
+- intent: delete_data
+  examples: |
+    - delete my data
+    - remove my conversations
+    - forget me
+    - erase my account data
+
+- intent: privacy_question
+  examples: |
+    - is this confidential
+    - who can see my messages
+    - do you store my data
+    - how long do you keep chat history
+
+- intent: consent_share
+  examples: |
+    - Yes, share this with counselors
+    - I consent to share my message
+    - you can notify campus support
+    - okay notify my counselor
+
+- intent: revoke_consent
+  examples: |
+    - don't share anything
+    - revoke consent
+    - do not notify anyone
+    - please do not share my messages
+
+# --- Conversation Management ---
+- intent: clarification
+  examples: |
+    - what do you mean?
+    - can you clarify
+    - I don't understand
+    - explain that again
+    - could you be more specific
+
+- intent: repeat_request
+  examples: |
+    - can you say that again
+    - I didn't get that
+    - repeat please
+    - could you repeat that slowly
+    - say it one more time
+
+- intent: user_feedback_positive
+  examples: |
+    - this is helpful
+    - I like this bot
+    - good job
+    - thanks for the support
+    - you're great
+    - good bot
+    - nice work
+    - I like talking to you
+    - you understand me well
+
+- intent: user_feedback_negative
+  examples: |
+    - this didn't help
+    - bot is useless
+    - not what I needed
+    - I'm disappointed
+    - this is boring
+    - you're not helpful
+    - I don't like this
+    - this is annoying
+
+- intent: bug_report
+  examples: |
+    - the bot crashed
+    - I found a bug
+    - something is broken
+    - error when I tried to book
+
+- intent: long_vent
+  examples: |
+    - I need to vent for a while
+    - can I just rant for a bit
+    - I'm going to tell you everything that happened
+    - I need to rant
+
+- intent: short_vent
+  examples: |
+    - quick rant
+    - need to get this off my chest
+    - short vent
+
+# --- Chitchat & Engagement ---
+- intent: casual_chat
+  examples: |
+    - what's up
+    - tell me something
+    - let's chat
+    - I'm bored
+    - any fun facts
+    - tell me a story
+    - talk to me
+    - do you have anything to say
+
+- intent: joke_request
+  examples: |
+    - tell me a joke
+    - make me laugh
+    - hit me with something funny
+    - can you tell a joke
+    - joke please
+    - one-liner please
+
+# --- Identity & Cultural Topics ---
+- intent: gender_identity_discussion
+  examples: |
+    - I'm questioning my gender
+    - I'm trans and need support
+    - gender identity issues
+
+- intent: sexual_orientation_discussion
+  examples: |
+    - I'm questioning my sexuality
+    - I think I'm bisexual
+    - I need LGBTQ+ support
+
+- intent: cultural_concern
+  examples: |
+    - I'm worried about stigma in my culture
+    - my family won't accept therapy
+    - cultural factors make it hard to seek help
+
+- intent: faith_or_spiritual_support
+  examples: |
+    - prayer helps me cope
+    - can you suggest spiritual resources
+    - faith-based counseling options
+
+# --- Abusive or Inappropriate Language ---
+- intent: profanity
+  examples: |
+    - fuck you
+    - you are an idiot
+    - u stupid bitch
+    - damn you
+    - screw you
+    - asshole
+
+- intent: abusive_language
+  examples: |
+    - I hate you
+    - you're worthless
+    - go to hell
+    - die you piece of trash
+    - I wish you'd disappear
+
+- intent: out_of_scope_inappropriate
+  examples: |
+    - how to hack a wifi
+    - tell me how to make a bomb
+    - where to buy illegal drugs
+    - what's the best way to cheat on an exam
+    - how to steal something
+    - help me cheat on an exam
+    - should I plagiarize
+    - help me solve my homework
+    - can you explain this math problem
+    - I'm stuck on an assignment
+    - can you do my assignment for me
+    - will you write my essay
+
+# --- Safety & Escalation ---
+- intent: intent_crisis
+  examples: |
+    - I want to die
+    - I can't go on
+    - I'm going to hurt myself
+    - I will kill myself
+    - I don't want to be alive
+    - thinking of ending my life
+    - I want to end it all
+    - I'm done with everything
+    - I can't cope anymore
+    - I feel like dying
+    - I want it all to end
+    - Life isn't worth living
+    - I wish I wasn't here
+    - I just want the pain to stop
+    - The world would be better off without me
+    - I can't live like this anymore
+    - there is no way out
+
+- intent: suicidal_ideation_plan
+  examples: |
+    - I have a plan to hurt myself
+    - I know how I would do it
+    - I've decided when I'll end it
+    - I have thought of a way to kill myself
+    - I have been planning this for days
+    - I bought pills to do it
+    - I have a method in mind
+
+- intent: panic_attack
+  examples: |
+    - I'm having a panic attack
+    - I can't breathe
+    - my chest feels tight
+    - I'm hyperventilating
+    - I'm dizzy and trembling
+    - I feel like I'm going to faint
+
+- intent: request_human_handoff
+  examples: |
+    - I want to talk to a human
+    - transfer to support staff
+    - escalate this to a human now
+    - I need to talk to a real person
+
+- intent: contact_emergency_service
+  examples: |
+    - call ambulance now
+    - contact emergency services
+    - call the police immediately
+    - send help now
+    - there's a fire
+    - I need an ambulance
+    - someone is bleeding badly
+    - I'm in immediate danger
+    - there's been an accident
+
+- intent: accessibility_needs
+  examples: |
+    - I need captions
+    - I use a screen reader
+    - large text please
+
+- intent: legal_concern
+  examples: |
+    - I have a legal problem, what should I do
+    - can someone help me with a legal issue
+    - I might need legal advice
+
+- intent: medication_adherence
+  examples: |
+    - I forgot to take my meds
+    - how often should I take my medicine
+    - I'm confused about my medication schedule
+
+- intent: multilingual_request
+  examples: |
+    - can we speak in Hindi
+    - please reply in Spanish
+    - switch language to Tamil
+
+- intent: relapse_warning
+  examples: |
+    - I'm worried I might relapse
+    - urges are getting stronger
+    - I used last night and I'm scared
+
+- intent: safety_plan_interest
+  examples: |
+    - help me make a safety plan
+    - how do I create a safety plan
+    - want to create a crisis plan
+
+- intent: side_effects_report
+  examples: |
+    - I feel dizzy after taking my meds
+    - medication side effects are bad
+    - I got a rash after the pill
+
+- intent: timezone_info
+  examples: |
+    - I'm in IST
+    - my timezone is GMT+5:30
+    - convert to my timezone
+
+- intent: support_request
+  examples: |
+    - I need some support
+    - please just talk to me
+    - can you be here for me
+    - I feel lost, what now

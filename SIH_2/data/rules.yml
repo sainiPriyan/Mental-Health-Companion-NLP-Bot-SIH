@@ -1,0 +1,26 @@
+version: "3.0"
+rules:
+- rule: handle crisis
+  steps:
+  - intent: crisis
+  - action: utter_crisis
+
+- rule: llm_reply_on_mood
+  steps:
+  - intent: mood_feeling
+  - action: action_llm_reply
+
+- rule: greet
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- rule: goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: thanks
+  steps:
+  - intent: thanks
+  - action: utter_thanks

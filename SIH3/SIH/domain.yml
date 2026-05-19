@@ -1,0 +1,58 @@
+version: "3.1"
+
+intents:
+  - greet
+  - casual_chat
+  - joke_request
+  - report_feeling
+  - ask_resources
+  - ask_name
+  - inform_name
+  - book_session
+  - crisis_phrase
+  - thanks
+  - goodbye
+
+entities:
+  - name
+  - mood
+
+slots:
+  user_name:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: name
+  mood:
+    type: categorical
+    values:
+      - happy
+      - sad
+      - angry
+      - neutral
+    mappings:
+      - type: from_entity
+        entity: mood
+
+responses:
+  utter_greet:
+    - text: "Hey 👋 I’m here for you. How's your day going?"
+  utter_ask_name:
+    - text: "What should I call you?"
+  utter_thanks:
+    - text: "You're welcome — anytime! 😊"
+  utter_goodbye:
+    - text: "Take care — I'm here whenever you want to chat."
+  utter_resource_intro:
+    - text: "Here are some campus resources and self-help tips I found. Want one-pager tips or videos?"
+  utter_crisis:
+    - text: "It sounds like you're in serious distress. Please contact emergency services or your campus helpline. Would you like counselor contact details?"
+  utter_ask_booking_time:
+    - text: "Okay — when would you like to schedule the session? (date/time)"
+  utter_fallback:
+    - text: "Sorry, I didn't understand that. Can you try rephrasing or type 'help'?"
+
+actions:
+  - action_llm_chat
+  - action_handle_crisis
+  - action_save_name

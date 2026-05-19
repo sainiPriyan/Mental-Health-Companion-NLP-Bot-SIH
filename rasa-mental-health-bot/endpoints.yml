@@ -1,0 +1,12 @@
+# Endpoints configuration
+action_endpoint:
+  url: "http://localhost:5055/webhook"
+
+# Uncomment and configure if using Rasa X
+# rasa_x_url: "http://localhost:5002"
+
+# Tracker store configuration (optional)
+tracker_store:
+  type: sql
+  dialect: "sqlite"
+  db: "rasa.db"

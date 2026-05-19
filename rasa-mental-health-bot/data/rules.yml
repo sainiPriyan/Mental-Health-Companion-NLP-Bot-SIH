@@ -1,0 +1,26 @@
+version: "3.1"
+
+rules:
+
+# Single-turn deterministic responses
+- rule: Say goodbye anytime the user says goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: Say 'I am a bot' anytime the user challenges
+  steps:
+  - intent: bot_challenge
+  - action: utter_iamabot
+
+- rule: Default fallback with Gemini integration
+  steps:
+  - intent: nlu_fallback
+  - action: action_get_gemini_response
+
+# Crisis immediate response (single-turn)
+- rule: Crisis support immediate response
+  steps:
+  - intent: crisis_support
+  - action: utter_crisis_resources
+  - action: action_crisis_assessment

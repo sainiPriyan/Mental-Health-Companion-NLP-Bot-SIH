@@ -1,0 +1,100 @@
+version: "3.1"
+
+stories:
+
+# Greeting + mood check
+- story: basic greeting and mood check
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_check
+  - action: utter_mood_check
+  - action: mood_form
+  - active_loop: mood_form
+
+# Stress support flows
+- story: user feeling stressed - support flow
+  steps:
+  - intent: feeling_stressed
+  - action: utter_stress_support
+  - intent: affirm
+  - action: action_get_gemini_response
+
+- story: social anxiety support
+  steps:
+  - intent: social_anxiety
+  - action: utter_anxiety_support
+  - intent: ask_for_help
+  - action: utter_professional_help
+  - action: action_get_gemini_response
+
+# Academic pressure support
+- story: academic pressure support
+  steps:
+  - intent: academic_pressure
+  - action: utter_academic_pressure
+  - intent: study_tips
+  - action: utter_study_tips
+  - intent: affirm
+  - action: utter_professional_help
+
+# Anxiety support with relaxation
+- story: anxiety support with relaxation
+  steps:
+  - intent: feeling_anxious
+  - action: utter_anxiety_support
+  - intent: relaxation_techniques
+  - action: utter_relaxation_techniques
+  - intent: affirm
+  - action: action_get_gemini_response
+
+# Study help request
+- story: study help request
+  steps:
+  - intent: study_tips
+  - action: utter_study_tips
+  - intent: feeling_overwhelmed
+  - action: utter_stress_support
+  - action: action_get_gemini_response
+
+# Mood tracking flows
+- story: mood tracking flow
+  steps:
+  - intent: mood_check
+  - action: utter_mood_check
+  - action: mood_form
+  - active_loop: mood_form
+  - action: action_mood_tracking
+
+# Multi-stressor support examples
+- story: overwhelmed student comprehensive support
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: feeling_overwhelmed
+  - action: utter_stress_support
+  - intent: academic_pressure
+  - action: utter_academic_pressure
+  - intent: ask_for_help
+  - action: action_get_gemini_response
+  - intent: affirm
+  - action: utter_professional_help
+
+- story: multiple stressors support
+  steps:
+  - intent: feeling_stressed
+  - action: utter_stress_support
+  - intent: social_anxiety
+  - action: utter_anxiety_support
+  - intent: sleep_issues
+  - action: action_get_gemini_response
+  - intent: relaxation_techniques
+  - action: utter_relaxation_techniques
+
+# Crisis escalation and de-escalation
+- story: crisis escalation and de-escalation
+  steps:
+  - intent: feeling_overwhelmed
+  - action: utter_stress_support
+  - intent: feeling_anxious
+  - action: utter_anxiety_support

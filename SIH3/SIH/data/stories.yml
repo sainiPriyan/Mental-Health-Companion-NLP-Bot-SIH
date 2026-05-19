@@ -1,0 +1,31 @@
+version: "3.1"
+stories:
+- story: greet path
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- story: casual chat
+  steps:
+  - intent: casual_chat
+  - action: action_llm_chat
+
+- story: joke flow
+  steps:
+  - intent: joke_request
+  - action: action_llm_chat
+
+- story: feeling flow
+  steps:
+  - intent: report_feeling
+  - action: action_llm_chat
+
+- story: ask resources
+  steps:
+  - intent: ask_resources
+  - action: action_llm_chat
+
+- story: book session
+  steps:
+  - intent: book_session
+  - action: action_llm_chat

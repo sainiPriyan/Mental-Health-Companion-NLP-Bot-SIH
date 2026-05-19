@@ -1,0 +1,419 @@
+version: "3.1"
+
+rules:
+
+
+
+- rule: Handle greet with LLM
+  steps:
+    - intent: greet
+    - action: action_llm_chat
+
+- rule: Handle goodbye with LLM
+  steps:
+    - intent: goodbye
+    - action: action_llm_chat
+
+- rule: Handle thanks with LLM
+  steps:
+    - intent: thanks
+    - action: action_llm_chat
+
+- rule: Handle casual chat with LLM
+  steps:
+    - intent: casual_chat
+    - action: action_llm_chat
+
+- rule: Handle joke requests with LLM
+  steps:
+    - intent: joke_request
+    - action: action_llm_chat
+
+- rule: Crisis handling
+  steps:
+    - intent: intent_crisis
+    - action: action_handle_crisis
+
+- rule: Suicidal ideation plan
+  steps:
+    - intent: suicidal_ideation_plan
+    - action: action_handle_crisis
+
+- rule: Panic attack support
+  steps:
+    - intent: panic_attack
+    - action: action_handle_crisis
+
+- rule: Emergency escalation
+  steps:
+    - intent: contact_emergency_service
+    - action: action_provide_emergency_numbers
+
+- rule: Handle abuse language
+  steps:
+    - intent: abusive_language
+    - action: action_handle_abuse
+
+- rule: Handle profanity
+  steps:
+    - intent: profanity
+    - action: action_handle_abuse
+
+# Fallback
+- rule: Default fallback
+  steps:
+    - intent: nlu_fallback
+    - action: action_default_fallback
+
+- rule: Handle short vent
+  steps:
+    - intent: short_vent
+    - action: action_llm_chat
+
+- rule: Handle side effects report
+  steps:
+    - intent: side_effects_report
+    - action: action_llm_chat
+
+- rule: Handle support request
+  steps:
+    - intent: support_request
+    - action: action_llm_chat
+
+- rule: Handle thanks
+  steps:
+    - intent: thanks
+    - action: action_llm_chat
+
+- rule: Handle timezone info
+  steps:
+    - intent: timezone_info
+    - action: action_llm_chat
+
+- rule: Handle negative feedback
+  steps:
+    - intent: user_feedback_negative
+    - action: action_llm_chat
+
+- rule: Handle positive feedback
+  steps:
+    - intent: user_feedback_positive
+    - action: action_llm_chat
+
+- rule: Handle accessibility needs
+  steps:
+    - intent: accessibility_needs
+    - action: action_llm_chat
+
+- rule: Handle appointment reminder opt-in
+  steps:
+    - intent: appointment_reminder_optin
+    - action: action_llm_chat
+
+- rule: Handle breathing exercise request
+  steps:
+    - intent: ask_breathing_exercise
+    - action: action_llm_chat
+
+- rule: Handle capability request
+  steps:
+    - intent: ask_capabilities
+    - action: action_llm_chat
+
+- rule: Handle contact counselor request
+  steps:
+    - intent: ask_contact_counselor
+    - action: action_llm_chat
+
+- rule: Handle coping technique request
+  steps:
+    - intent: ask_coping_technique
+    - action: action_llm_chat
+
+- rule: Handle general help request
+  steps:
+    - intent: ask_for_help_general
+    - action: action_llm_chat
+
+- rule: Handle medication info
+  steps:
+    - intent: ask_medication_info
+    - action: action_llm_chat
+
+- rule: Handle ask name
+  steps:
+    - intent: ask_name
+    - action: action_llm_chat
+
+- rule: Handle behavioral activation
+  steps:
+    - intent: behavioral_activation
+    - action: action_llm_chat
+
+- rule: Handle bot challenge
+  steps:
+    - intent: bot_challenge
+    - action: action_llm_chat
+
+- rule: Handle bug report
+  steps:
+    - intent: bug_report
+    - action: action_llm_chat
+
+- rule: Handle CBT thought challenge
+  steps:
+    - intent: cbt_thought_challenge
+    - action: action_llm_chat
+
+- rule: Handle change name
+  steps:
+    - intent: change_name
+    - action: action_llm_chat
+
+- rule: Handle clarification
+  steps:
+    - intent: clarification
+    - action: action_llm_chat
+
+- rule: Handle consent share
+  steps:
+    - intent: consent_share
+    - action: action_llm_chat
+
+- rule: Handle cultural concern
+  steps:
+    - intent: cultural_concern
+    - action: action_llm_chat
+
+- rule: Handle delete data
+  steps:
+    - intent: delete_data
+    - action: action_llm_chat
+
+- rule: Handle deny
+  steps:
+    - intent: deny
+    - action: action_llm_chat
+
+- rule: Handle export conversation
+  steps:
+    - intent: export_conversation
+    - action: action_llm_chat
+
+- rule: Handle faith or spiritual support
+  steps:
+    - intent: faith_or_spiritual_support
+    - action: action_llm_chat
+
+- rule: Handle family issues
+  steps:
+    - intent: family_issues
+    - action: action_llm_chat
+
+- rule: Handle gender identity discussion
+  steps:
+    - intent: gender_identity_discussion
+    - action: action_llm_chat
+
+- rule: Handle group support interest
+  steps:
+    - intent: group_support_interest
+    - action: action_llm_chat
+
+- rule: Handle housing issue
+  steps:
+    - intent: housing_issue
+    - action: action_llm_chat
+
+- rule: Handle how are you
+  steps:
+    - intent: how_are_you
+    - action: action_llm_chat
+
+- rule: Handle legal concern
+  steps:
+    - intent: legal_concern
+    - action: action_llm_chat
+
+- rule: Handle long vent
+  steps:
+    - intent: long_vent
+    - action: action_llm_chat
+
+- rule: Handle medication adherence
+  steps:
+    - intent: medication_adherence
+    - action: action_llm_chat
+
+- rule: Handle mood journaling
+  steps:
+    - intent: mood_journaling
+    - action: action_llm_chat
+
+- rule: Handle multilingual request
+  steps:
+    - intent: multilingual_request
+    - action: action_llm_chat
+
+- rule: Handle out of scope inappropriate
+  steps:
+    - intent: out_of_scope_inappropriate
+    - action: action_llm_chat
+
+- rule: Handle preferred contact method
+  steps:
+    - intent: prefer_contact_method
+    - action: action_llm_chat
+
+- rule: Handle privacy question
+  steps:
+    - intent: privacy_question
+    - action: action_llm_chat
+
+- rule: Handle pronoun update
+  steps:
+    - intent: pronoun_update
+    - action: action_llm_chat
+
+- rule: Handle provide contact
+  steps:
+    - intent: provide_contact
+    - action: action_llm_chat
+
+- rule: Handle relapse warning
+  steps:
+    - intent: relapse_warning
+    - action: action_llm_chat
+
+- rule: Handle relationship issues
+  steps:
+    - intent: relationship_issues
+    - action: action_llm_chat
+
+- rule: Handle repeat request
+  steps:
+    - intent: repeat_request
+    - action: action_llm_chat
+
+- rule: Handle achievement report
+  steps:
+    - intent: report_achievement
+    - action: action_llm_chat
+
+- rule: Handle anger or irritability report
+  steps:
+    - intent: report_anger_irritability
+    - action: action_llm_chat
+
+- rule: Handle anhedonia report
+  steps:
+    - intent: report_anhedonia
+    - action: action_llm_chat
+
+- rule: Handle dissociation report
+  steps:
+    - intent: report_dissociation
+    - action: action_llm_chat
+
+- rule: Handle eating disorder or body image report
+  steps:
+    - intent: report_eating_disorder_body_image
+    - action: action_llm_chat
+
+- rule: Handle academic stress report
+  steps:
+    - intent: report_feeling_academic_stress
+    - action: action_llm_chat
+
+- rule: Handle anxious feelings report
+  steps:
+    - intent: report_feeling_anxious
+    - action: action_llm_chat
+
+- rule: Handle financial stress report
+  steps:
+    - intent: report_feeling_financial_stress
+    - action: action_llm_chat
+
+- rule: Handle future anxiety report
+  steps:
+    - intent: report_feeling_future_anxiety
+    - action: action_llm_chat
+
+- rule: Handle general feelings report
+  steps:
+    - intent: report_feeling_general
+    - action: action_llm_chat
+
+- rule: Handle health lifestyle report
+  steps:
+    - intent: report_feeling_health_lifestyle
+    - action: action_llm_chat
+
+- rule: Handle low motivation report
+  steps:
+    - intent: report_feeling_low_motivation
+    - action: action_llm_chat
+
+- rule: Handle positive feelings report
+  steps:
+    - intent: report_feeling_positive
+    - action: action_llm_chat
+
+- rule: Handle loneliness report
+  steps:
+    - intent: report_feeling_social_lonely
+    - action: action_llm_chat
+
+- rule: Handle worthlessness report
+  steps:
+    - intent: report_feeling_worthless
+    - action: action_llm_chat
+
+- rule: Handle guilt or shame report
+  steps:
+    - intent: report_guilt_shame
+    - action: action_llm_chat
+
+- rule: Handle imposter syndrome report
+  steps:
+    - intent: report_imposter_syndrome
+    - action: action_llm_chat
+
+- rule: Handle social withdrawal report
+  steps:
+    - intent: report_social_withdrawal
+    - action: action_llm_chat
+
+- rule: Handle substance abuse report
+  steps:
+    - intent: report_substance_abuse
+    - action: action_llm_chat
+
+- rule: Handle trauma or flashbacks report
+  steps:
+    - intent: report_trauma_flashbacks
+    - action: action_llm_chat
+
+- rule: Handle revoke consent
+  steps:
+    - intent: revoke_consent
+    - action: action_llm_chat
+
+- rule: Handle safety plan interest
+  steps:
+    - intent: safety_plan_interest
+    - action: action_llm_chat
+
+- rule: Handle schedule confirm
+  steps:
+    - intent: schedule_confirm
+    - action: action_llm_chat
+
+- rule: Handle sexual orientation discussion
+  steps:
+    - intent: sexual_orientation_discussion
+    - action: action_llm_chat
+
+
+

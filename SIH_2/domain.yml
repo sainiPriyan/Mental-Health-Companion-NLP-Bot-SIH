@@ -1,0 +1,20 @@
+version: "3.0"
+intents:
+  - greet
+  - goodbye
+  - thanks
+  - mood_feeling
+  - crisis
+  - ask_help
+
+responses:
+  utter_greet:
+    - text: "Hi — I’m here to listen. What’s on your mind?"
+  utter_goodbye:
+    - text: "Take care. If you need someone, come back anytime."
+  utter_thanks:
+    - text: "You’re welcome — glad I could help."
+  utter_crisis:
+    - text: "I’m not able to help in emergencies. If you are in immediate danger, please call your local emergency number or a crisis hotline. Would you like resources for your country?"
+actions:
+  - action_llm_reply

@@ -1,0 +1,329 @@
+# NLU Training Data for Mental Health Companionship Bot
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hello there
+    - good morning
+    - good evening
+    - moin
+    - hey there
+    - let's go
+    - hey dude
+    - goodmorning
+    - goodevening
+    - good afternoon
+    - hi there
+    - what's up
+    - howdy
+
+- intent: goodbye
+  examples: |
+    - cu
+    - good by
+    - cee you later
+    - good night
+    - bye
+    - goodbye
+    - have a nice day
+    - see you around
+    - bye bye
+    - see you later
+    - talk to you later
+    - ttyl
+    - take care
+    - catch you later
+    - gotta go
+    - I have to leave
+    - thanks for the chat
+
+- intent: affirm
+  examples: |
+    - yes
+    - y
+    - indeed
+    - of course
+    - that sounds good
+    - correct
+    - yes please
+    - yeah
+    - yep
+    - sure
+    - absolutely
+    - definitely
+    - that's right
+    - exactly
+    - I agree
+    - sounds good
+    - ok
+    - okay
+    - alright
+
+- intent: deny
+  examples: |
+    - no
+    - n
+    - never
+    - I don't think so
+    - don't like that
+    - no way
+    - not really
+    - nope
+    - nah
+    - not interested
+    - I disagree
+    - that's not right
+    - I don't want that
+    - not for me
+    - no thanks
+
+- intent: mood_check
+  examples: |
+    - how am I feeling
+    - check my mood
+    - mood check
+    - how's my mental state
+    - emotional check-in
+    - I want to talk about my feelings
+    - can we discuss my mood
+    - I need to process my emotions
+    - let's talk about how I'm doing
+    - I want to share how I feel
+
+- intent: feeling_stressed
+  examples: |
+    - I'm stressed
+    - I feel stressed out
+    - I'm under a lot of stress
+    - stress is getting to me
+    - I'm feeling overwhelmed with stress
+    - everything is stressing me out
+    - I can't handle the stress
+    - stress levels are high
+    - I'm stressed about everything
+    - feeling really stressed lately
+    - stress is affecting my life
+    - I'm burnt out from stress
+    - too much stress in my life
+    - stress is consuming me
+    - I feel like I'm drowning in stress
+
+- intent: feeling_anxious
+  examples: |
+    - I'm anxious
+    - I feel anxious
+    - anxiety is bothering me
+    - I'm having anxiety
+    - feeling really anxious
+    - my anxiety is acting up
+    - I can't stop feeling anxious
+    - anxiety is overwhelming me
+    - I'm worried about everything
+    - constant anxiety
+    - I feel nervous all the time
+    - my heart is racing from anxiety
+    - I'm having panic attacks
+    - anxiety won't leave me alone
+    - I feel on edge
+    - everything makes me anxious
+
+- intent: feeling_overwhelmed
+  examples: |
+    - I feel overwhelmed
+    - everything is too much
+    - I can't handle everything
+    - I'm drowning in responsibilities
+    - too much on my plate
+    - I feel like I'm suffocating
+    - everything is piling up
+    - I don't know where to start
+    - it's all too much for me
+    - I feel buried under everything
+    - I can't cope with it all
+    - feeling completely overwhelmed
+    - I'm in over my head
+    - everything feels impossible
+    - I'm at my breaking point
+
+- intent: academic_pressure
+  examples: |
+    - I'm stressed about exams
+    - academic pressure is killing me
+    - I'm worried about my grades
+    - school is too stressful
+    - I can't keep up with coursework
+    - my GPA is suffering
+    - I'm failing my classes
+    - professors expect too much
+    - I have too many assignments
+    - deadlines are overwhelming me
+    - I'm behind in all my classes
+    - academic workload is insane
+    - I'm struggling academically
+    - school stress is too much
+    - I feel like I'm not smart enough
+    - imposter syndrome in college
+    - I don't belong here academically
+    - everyone else seems smarter
+    - I'm worried about graduation
+    - thesis stress is overwhelming
+
+- intent: social_anxiety
+  examples: |
+    - I'm scared to talk to people
+    - social situations make me anxious
+    - I avoid social events
+    - I feel awkward around others
+    - making friends is hard
+    - I'm lonely but scared to socialize
+    - group projects terrify me
+    - I hate presentations
+    - speaking in class scares me
+    - I feel judged by others
+    - social anxiety is ruining my life
+    - I can't make eye contact
+    - I stutter when talking to people
+    - I avoid eating in public
+    - parties make me panic
+    - I feel like an outsider
+    - everyone seems to have friends but me
+    - I'm too shy to join activities
+    - social media makes me feel worse
+    - I compare myself to others constantly
+
+- intent: sleep_issues
+  examples: |
+    - I can't sleep
+    - insomnia is affecting me
+    - I stay up all night
+    - sleep schedule is messed up
+    - I'm always tired
+    - can't fall asleep
+    - I wake up multiple times
+    - nightmares keep me awake
+    - racing thoughts at bedtime
+    - I sleep too much
+    - oversleeping problems
+    - tired all the time
+    - sleep anxiety
+    - I'm exhausted but can't sleep
+    - pulling all-nighters
+    - caffeine addiction from lack of sleep
+    - sleep deprivation is affecting my studies
+    - I nap too much during the day
+    - irregular sleep patterns
+    - stress keeps me awake
+
+- intent: ask_for_help
+  examples: |
+    - I need help
+    - can you help me
+    - I don't know what to do
+    - I need support
+    - please help me
+    - I'm struggling and need assistance
+    - can you give me advice
+    - I need someone to talk to
+    - I'm lost and need guidance
+    - help me figure this out
+    - I need coping strategies
+    - what should I do
+    - I need professional help
+    - where can I get support
+    - I want to feel better
+    - how do I deal with this
+    - I need resources
+    - can you point me in the right direction
+    - I'm ready to get help
+    - I need to talk to someone
+
+- intent: crisis_support
+  examples: |
+    - I want to hurt myself
+    - I'm thinking about suicide
+    - I don't want to live anymore
+    - life isn't worth living
+    - I have suicidal thoughts
+    - I want to end it all
+    - I'm having dark thoughts
+    - I feel hopeless
+    - nothing matters anymore
+    - I can't go on
+    - I want to disappear
+    - I'm thinking of harming myself
+    - I have a plan to hurt myself
+    - I don't see a way out
+    - everything is pointless
+    - I'm in crisis
+    - I need immediate help
+    - this is an emergency
+    - I'm not safe
+    - I might do something dangerous
+
+- intent: study_tips
+  examples: |
+    - how do I study better
+    - study tips please
+    - I need help with studying
+    - how to be more productive
+    - study techniques
+    - I can't focus while studying
+    - how to manage time better
+    - study strategies
+    - I procrastinate too much
+    - how to stay motivated
+    - concentration problems
+    - memory techniques
+    - note-taking tips
+    - how to prepare for exams
+    - study schedule help
+    - I get distracted easily
+    - how to read more effectively
+    - research methods
+    - how to write better papers
+    - organization tips for school
+
+- intent: relaxation_techniques
+  examples: |
+    - I need to relax
+    - help me calm down
+    - relaxation techniques
+    - how to reduce stress
+    - breathing exercises
+    - meditation help
+    - I need to unwind
+    - stress relief methods
+    - how to feel calmer
+    - anxiety reduction techniques
+    - mindfulness practices
+    - I need to destress
+    - coping mechanisms
+    - how to manage emotions
+    - grounding techniques
+    - I'm having a panic attack
+    - help me feel centered
+    - I need to find peace
+    - stress management tips
+    - how to feel more balanced
+
+- intent: bot_challenge
+  examples: |
+    - are you a bot?
+    - are you human?
+    - am I talking to a bot?
+    - you're a robot
+    - are you real?
+    - what are you?
+    - are you artificial intelligence?
+    - you're not human
+    - I'm talking to a computer
+    - are you a chatbot?
+    - you're just a program
+    - are you AI?
+    - this is automated
+    - you're not real
+    - I know you're a bot

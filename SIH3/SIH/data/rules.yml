@@ -1,0 +1,28 @@
+version: "3.1"
+
+rules:
+- rule: Handle casual chat
+  steps:
+    - intent: casual_chat
+    - action: action_llm_chat
+
+- rule: Save user name
+  steps:
+    - intent: inform_name
+    - action: action_save_name
+
+- rule: Handle crisis
+  steps:
+    - intent: crisis_phrase
+    - action: action_handle_crisis
+
+- rule: Ask name
+  steps:
+    - intent: ask_name
+    - action: utter_ask_name
+
+- rule: Handle fallback
+  steps:
+    - intent: nlu_fallback
+    - action: action_llm_chat
+    - action: action_listen

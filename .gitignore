@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+rasa_venv/
+
+# Environment variables
+.env
+.env.*
+
+# Rasa generated files
+models/
+.cache/
+.rasa/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# SQLite databases
+*.db
+
+# Coverage / testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# TensorFlow / Torch cache
+*.h5
+*.ckpt
+
+# Docker overrides
+docker-compose.override.yml
+
+# Secrets
+secrets.yml
+credentials.local.yml   
