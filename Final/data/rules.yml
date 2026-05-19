@@ -1,0 +1,48 @@
+version: "3.1"
+
+rules:
+- rule: Crisis detection - always respond with crisis resources
+  steps:
+  - intent: crisis_signal
+  - action: action_check_crisis
+  - action: utter_crisis_response
+
+- rule: Respond to breathing request
+  steps:
+  - intent: ask_breathing_exercise
+  - action: utter_breathing_exercise
+
+- rule: Respond to grounding request
+  steps:
+  - intent: ask_grounding_exercise
+  - action: utter_grounding_exercise
+
+- rule: Respond to coping request
+  steps:
+  - intent: ask_coping_strategies
+  - action: utter_coping_strategies
+
+- rule: Respond to therapy questions
+  steps:
+  - intent: ask_about_therapy
+  - action: utter_therapy_info
+
+- rule: Provide resources
+  steps:
+  - intent: request_resources
+  - action: utter_resources
+
+- rule: Respond to thanks
+  steps:
+  - intent: thank_you
+  - action: utter_thank_you
+
+- rule: Goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- rule: Greet
+  steps:
+  - intent: greet
+  - action: utter_greet

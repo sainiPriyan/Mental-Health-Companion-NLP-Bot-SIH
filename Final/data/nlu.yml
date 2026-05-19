@@ -1,0 +1,274 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hi there
+    - good morning
+    - good evening
+    - hey there
+    - hello there
+    - howdy
+    - hey, how are you?
+    - I need someone to talk to
+    - can we talk?
+    - I want to chat
+    - hello, I need help
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you later
+    - good night
+    - I have to go
+    - I'll talk to you later
+    - take care
+    - bye bye
+    - see ya
+    - I'm done for today
+    - thanks, goodbye
+    - I need to leave now
+
+- intent: mood_great
+  examples: |
+    - I'm feeling great
+    - I feel wonderful
+    - I'm doing really well
+    - things are going great
+    - I'm happy today
+    - I feel amazing
+    - I'm in a good mood
+    - everything is going well
+    - I'm feeling positive
+    - I'm feeling good today
+    - life is great right now
+    - I'm feeling fantastic
+    - I had a really good day
+    - things are looking up
+
+- intent: mood_unhappy
+  examples: |
+    - I'm feeling sad
+    - I feel unhappy
+    - I'm not doing well
+    - I feel down
+    - I'm feeling low
+    - things aren't going well
+    - I'm not okay
+    - I'm feeling blue
+    - I feel empty
+    - I don't feel good
+    - I'm having a bad day
+    - everything feels wrong
+    - I feel lost
+    - I feel broken
+    - nothing feels right
+    - I'm miserable
+    - I feel worthless
+
+- intent: mood_anxious
+  examples: |
+    - I'm feeling anxious
+    - I'm really anxious
+    - I'm having a panic attack
+    - my heart is racing
+    - I can't stop worrying
+    - I'm feeling overwhelmed
+    - I feel like something bad will happen
+    - I'm having a lot of anxiety
+    - I'm scared
+    - I'm nervous all the time
+    - I can't calm down
+    - I'm panicking
+    - I feel like I can't breathe
+    - I have so much worry
+    - I'm constantly stressed and anxious
+    - my anxiety is through the roof
+    - I'm trembling with anxiety
+
+- intent: mood_depressed
+  examples: |
+    - I think I'm depressed
+    - I've been feeling depressed
+    - I feel hopeless
+    - nothing makes me happy anymore
+    - I don't see the point
+    - I don't enjoy anything
+    - I feel numb
+    - I've lost interest in everything
+    - I sleep all day
+    - I can't get out of bed
+    - I feel like a burden
+    - I have no motivation
+    - I feel completely empty inside
+    - life feels meaningless
+    - I've been crying for no reason
+    - I can't feel anything
+    - I'm stuck in darkness
+
+- intent: mood_stressed
+  examples: |
+    - I'm really stressed
+    - I'm under a lot of pressure
+    - work is overwhelming me
+    - I have too much on my plate
+    - I can't cope with everything
+    - I'm burned out
+    - everything is piling up
+    - I'm exhausted from stress
+    - I'm feeling the pressure
+    - I can't handle everything
+    - I'm burning out
+    - my workload is killing me
+    - I have too many responsibilities
+    - I'm stretched too thin
+    - I feel overwhelmed with everything
+
+- intent: crisis_signal
+  examples: |
+    - I want to hurt myself
+    - I don't want to live anymore
+    - I'm thinking about suicide
+    - I want to end my life
+    - I've been having thoughts of suicide
+    - I'm thinking about harming myself
+    - I don't want to be here anymore
+    - life isn't worth living
+    - I want to disappear
+    - I've been cutting myself
+    - I'm thinking about ending everything
+    - nobody would miss me
+    - I want to die
+    - I wish I was dead
+    - I can't go on anymore
+    - there's no point in living
+
+- intent: ask_coping_strategies
+  examples: |
+    - how do I cope?
+    - what can I do to feel better?
+    - give me some coping strategies
+    - how do I manage my feelings?
+    - I need help coping
+    - what are some ways to deal with this?
+    - how can I calm myself down?
+    - what helps with depression?
+    - how do I manage anxiety?
+    - I need coping techniques
+    - what should I do when I feel bad?
+    - give me tips to feel better
+
+- intent: ask_breathing_exercise
+  examples: |
+    - can we do a breathing exercise?
+    - teach me how to breathe
+    - I need a breathing technique
+    - help me calm down with breathing
+    - can you guide me through breathing?
+    - breathing exercise please
+    - I want to try breathing exercises
+    - deep breathing
+    - help me breathe
+    - box breathing
+    - I need to calm my breathing
+
+- intent: ask_grounding_exercise
+  examples: |
+    - can we do a grounding exercise?
+    - I need to ground myself
+    - help me feel present
+    - I'm dissociating
+    - I feel out of my body
+    - grounding technique please
+    - help me stay in the present
+    - I need to anchor myself
+    - 5 4 3 2 1 technique
+    - mindfulness exercise
+    - help me feel real
+
+- intent: share_feelings
+  examples: |
+    - I just need to vent
+    - I want to talk about my feelings
+    - can I share something with you?
+    - I need to express myself
+    - I want to open up
+    - I have a lot on my mind
+    - I need someone to listen
+    - I want to talk about what's bothering me
+    - I need to get this off my chest
+    - let me tell you what happened
+    - I've been holding this in
+    - I need to process something
+
+- intent: ask_about_therapy
+  examples: |
+    - should I see a therapist?
+    - what type of therapy is good for anxiety?
+    - tell me about therapy options
+    - how do I find a therapist?
+    - is therapy right for me?
+    - what is CBT?
+    - what is DBT?
+    - how does therapy work?
+    - I'm thinking about starting therapy
+    - I need professional help
+    - what kind of help is available?
+
+- intent: request_resources
+  examples: |
+    - give me mental health resources
+    - what resources are available?
+    - I need professional support
+    - crisis helpline numbers please
+    - where can I get help?
+    - recommended apps for mental health
+    - what books can I read?
+    - support groups
+    - online therapy options
+    - emergency mental health help
+    - I need a hotline number
+
+- intent: thank_you
+  examples: |
+    - thank you
+    - thanks
+    - thank you so much
+    - this really helped
+    - I feel better now
+    - you've been really helpful
+    - I appreciate this
+    - thanks for listening
+    - this was helpful
+    - you really helped me
+    - I'm grateful
+
+- intent: affirm
+  examples: |
+    - yes
+    - yes please
+    - of course
+    - sure
+    - absolutely
+    - yeah
+    - yep
+    - definitely
+    - that sounds good
+    - I'd like that
+    - please do
+
+- intent: deny
+  examples: |
+    - no
+    - not really
+    - no thanks
+    - nope
+    - I don't think so
+    - not now
+    - maybe later
+    - not really
+    - I'd rather not

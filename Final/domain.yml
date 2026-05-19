@@ -1,0 +1,103 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - mood_great
+  - mood_unhappy
+  - mood_anxious
+  - mood_depressed
+  - mood_stressed
+  - crisis_signal
+  - ask_coping_strategies
+  - ask_breathing_exercise
+  - ask_grounding_exercise
+  - share_feelings
+  - ask_about_therapy
+  - request_resources
+  - thank_you
+  - out_of_scope
+
+entities:
+  - emotion
+  - intensity
+
+slots:
+  emotion:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: emotion
+  session_emotion_history:
+    type: list
+    mappings:
+      - type: custom
+  crisis_detected:
+    type: bool
+    initial_value: false
+    mappings:
+      - type: custom
+
+responses:
+  utter_greet:
+    - text: "Hello, I'm Serenity 🌿 — your compassionate companion. This is a safe space for you. How are you feeling today?"
+    - text: "Hi there, I'm Serenity 🌿 I'm here to listen and support you. What's on your mind today?"
+
+  utter_goodbye:
+    - text: "Take care of yourself 💙 Remember, reaching out is always a sign of strength. I'm here whenever you need me."
+    - text: "Goodbye for now. Be gentle with yourself today. Come back anytime 🌸"
+
+  utter_mood_great:
+    - text: "That's wonderful to hear! 🌟 What's been contributing to your good mood? I'd love to hear about it."
+
+  utter_mood_unhappy:
+    - text: "I'm sorry you're feeling that way. It takes courage to acknowledge how we feel. Would you like to talk about what's been bothering you?"
+
+  utter_mood_anxious:
+    - text: "Anxiety can be really overwhelming. You're not alone in this. Would you like to try a calming breathing exercise together, or would you prefer to talk through what's making you anxious?"
+
+  utter_mood_depressed:
+    - text: "I hear you, and I'm really glad you reached out. Depression can make everything feel so heavy. I'm here with you. Can you tell me a little more about how you've been feeling?"
+
+  utter_mood_stressed:
+    - text: "Stress can be exhausting — mentally and physically. Let's work through this together. What's been the main source of your stress lately?"
+
+  utter_crisis_response:
+    - text: "I'm really concerned about what you've shared, and I want you to know your life has value. Please reach out to a crisis helpline right now:\n\n🆘 **iCall (India):** 9152987821\n🆘 **Vandrevala Foundation:** 1860-2662-345 (24/7)\n🆘 **Crisis Text Line:** Text HOME to 741741\n\nAre you safe right now? Please tell me you're somewhere safe."
+
+  utter_breathing_exercise:
+    - text: "Let's try the 4-7-8 breathing technique together 🌬️\n\n1. **Breathe IN** through your nose for **4 seconds**\n2. **Hold** your breath for **7 seconds**\n3. **Exhale** slowly through your mouth for **8 seconds**\n\nLet's do this 3 times. I'll guide you. Ready? Take your first breath in... 1... 2... 3... 4..."
+
+  utter_grounding_exercise:
+    - text: "Let's try the 5-4-3-2-1 grounding technique to bring you back to the present 🌱\n\nLook around and notice:\n👁️ **5 things** you can SEE\n✋ **4 things** you can TOUCH\n👂 **3 things** you can HEAR\n👃 **2 things** you can SMELL\n👅 **1 thing** you can TASTE\n\nTake your time with each one. This helps anchor you to the present moment."
+
+  utter_coping_strategies:
+    - text: "Here are some evidence-based coping strategies 💙\n\n🧘 **Mindfulness**: Spend 5 minutes focusing only on your breath\n📝 **Journaling**: Write your thoughts without judgment\n🚶 **Movement**: Even a short walk can shift your mood\n🎵 **Music**: Listen to something that matches or lifts your mood\n📞 **Connection**: Reach out to someone you trust\n💤 **Rest**: Prioritize sleep — it's foundational\n\nWhich of these resonates with you right now?"
+
+  utter_therapy_info:
+    - text: "Therapy is one of the most powerful investments you can make in yourself 💙\n\n**Types of therapy that help:**\n• **CBT** (Cognitive Behavioral Therapy) — changing thought patterns\n• **DBT** (Dialectical Behavior Therapy) — emotional regulation\n• **EMDR** — trauma processing\n• **Mindfulness-Based Therapy**\n\n**Finding a therapist in India:**\n• iCall: icallhelpline.org\n• Vandrevala Foundation: vandrevalafoundation.com\n• YourDost: yourdost.com\n\nWould you like help thinking through whether therapy might be right for you?"
+
+  utter_resources:
+    - text: "Here are some trusted mental health resources 📚\n\n**Crisis Support:**\n• iCall: 9152987821\n• Vandrevala 24/7: 1860-2662-345\n\n**Self-Help Apps:**\n• Wysa — AI mental health support\n• Headspace — meditation\n• Calm — sleep & relaxation\n\n**Reading:**\n• 'The Body Keeps the Score' — Bessel van der Kolk\n• 'Feeling Good' — David Burns\n\nIs there a specific type of resource I can help you find?"
+
+  utter_thank_you:
+    - text: "I'm really glad I could be here for you 💙 You're doing something brave by taking care of your mental health."
+    - text: "Thank you for trusting me with your feelings. That takes real courage 🌟"
+
+  utter_default:
+    - text: "I want to make sure I understand what you're going through. Could you tell me more about how you're feeling?"
+
+  utter_ask_how_doing:
+    - text: "How have you been feeling since we last talked?"
+
+actions:
+  - action_empathetic_response
+  - action_track_emotion
+  - action_check_crisis
+  - action_session_summary
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

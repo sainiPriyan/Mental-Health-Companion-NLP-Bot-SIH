@@ -1,0 +1,76 @@
+version: "3.1"
+
+stories:
+- story: happy path
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_great
+  - action: utter_mood_great
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: user is anxious - wants breathing exercise
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_anxious
+  - action: utter_mood_anxious
+  - intent: ask_breathing_exercise
+  - action: utter_breathing_exercise
+  - intent: thank_you
+  - action: utter_thank_you
+
+- story: user is depressed - shares feelings
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: mood_depressed
+  - action: utter_mood_depressed
+  - intent: share_feelings
+  - action: action_empathetic_response
+  - intent: ask_coping_strategies
+  - action: utter_coping_strategies
+
+- story: user is stressed - wants grounding
+  steps:
+  - intent: mood_stressed
+  - action: utter_mood_stressed
+  - intent: ask_grounding_exercise
+  - action: utter_grounding_exercise
+
+- story: crisis detection
+  steps:
+  - intent: crisis_signal
+  - action: action_check_crisis
+  - action: utter_crisis_response
+
+- story: user asks about therapy
+  steps:
+  - intent: mood_unhappy
+  - action: utter_mood_unhappy
+  - intent: ask_about_therapy
+  - action: utter_therapy_info
+
+- story: user requests resources
+  steps:
+  - intent: request_resources
+  - action: utter_resources
+
+- story: coping strategies flow
+  steps:
+  - intent: ask_coping_strategies
+  - action: utter_coping_strategies
+  - intent: ask_breathing_exercise
+  - action: utter_breathing_exercise
+
+- story: just venting
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: share_feelings
+  - action: action_empathetic_response
+  - intent: thank_you
+  - action: utter_thank_you
+  - intent: goodbye
+  - action: utter_goodbye
