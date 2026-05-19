@@ -13,7 +13,7 @@ class GeminiMentalHealthService:
     """Enhanced service for Gemini API integration with mental health focus"""
     
     def __init__(self):
-        self.api_key = "AIzaSyANJ0E-FZcGU16o3F5Ocvu2Ef6orQFtDeA"
+        self.api_key = "*****************"
         self.model = None
         self.safety_settings = [
             {
@@ -67,16 +67,13 @@ class GeminiMentalHealthService:
     
     def _build_context_prompt(self, user_message: str, context: Dict) -> str:
         """Build context-aware prompt for mental health scenarios"""
-        
-        # Get the appropriate prompt template
+ 
         scenario = self._identify_scenario(context.get('recent_intents', []))
         base_prompt = self._get_prompt_template(scenario)
-        
-        # Add user context
+
         mood = context.get('current_mood', 'unknown')
         stress_level = context.get('stress_level', 'unknown')
-        
-        # Build comprehensive prompt
+
         prompt = f"{base_prompt}\n\n"
         prompt += f"Current user context:\n"
         prompt += f"- Mood: {mood}\n"
@@ -100,7 +97,6 @@ class GeminiMentalHealthService:
             'feeling_stressed': 'general_stress'
         }
         
-        # Find the most relevant scenario
         for intent in recent_intents:
             if intent in scenario_mapping:
                 return scenario_mapping[intent]
@@ -165,20 +161,16 @@ class GeminiMentalHealthService:
     def _post_process_response(self, response: str, context: Dict) -> str:
         """Post-process and enhance the Gemini response"""
         
-        # Clean up the response
         response = response.strip()
-        
-        # Ensure appropriate length
+
         if len(response) > 600:
             sentences = response.split('. ')
             response = '. '.join(sentences[:4]) + '.'
-        
-        # Add crisis resources if needed
+
         recent_intents = context.get('recent_intents', [])
         if 'crisis_support' in recent_intents and 'crisis' not in response.lower():
             response += "\n\nRemember: If you're in immediate danger, please call 911 or the National Suicide Prevention Lifeline at 988."
         
-        # Ensure supportive closing
         if len(response) < 50:
             response += " I'm here to support you through this."
         
@@ -198,18 +190,15 @@ class GeminiMentalHealthService:
         
         message_lower = message.lower()
         crisis_keywords = self.get_crisis_keywords()
-        
-        # High risk indicators
+ 
         high_risk_phrases = [
             'kill myself', 'end my life', 'want to die', 'suicide plan',
             'hurt myself tonight', 'can\'t take it anymore'
         ]
         
-        # Check for high risk
         if any(phrase in message_lower for phrase in high_risk_phrases):
             return True, 'high'
         
-        # Check for moderate risk
         if any(keyword in message_lower for keyword in crisis_keywords):
             return True, 'moderate'
         
@@ -246,7 +235,6 @@ class PromptTemplateManager:
         return templates.get(intent, "Provide empathetic, supportive guidance appropriate for a student mental health companion.")
 
 
-# Utility functions for integration
 def initialize_gemini_service() -> GeminiMentalHealthService:
     """Initialize and return Gemini service instance"""
     return GeminiMentalHealthService()

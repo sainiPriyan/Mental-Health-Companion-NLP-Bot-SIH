@@ -11,15 +11,12 @@ from rasa_sdk.events import SlotSet, FollowupAction
 from rasa_sdk.types import DomainDict
 import google.generativeai as genai
 
-# Load environment variables
 load_dotenv()
 
-# Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Configure Gemini API
-GEMINI_API_KEY = "AIzaSyANJ0E-FZcGU16o3F5Ocvu2Ef6orQFtDeA"
+GEMINI_API_KEY = "********************"
 if GEMINI_API_KEY:
     genai.configure(api_key=GEMINI_API_KEY)
     model = genai.GenerativeModel('gemini-1.5-flash-latest')
@@ -43,26 +40,22 @@ class ActionGetGeminiResponse(Action):
             return []
         
         try:
-            # Get the latest user message
             user_message = tracker.latest_message.get('text', '')
-            
-            # Get conversation context
+     
             events = tracker.events
             recent_intents = []
-            for event in events[-10:]:  # Last 10 events
+            for event in events[-10:]:
                 if event.get('event') == 'user' and event.get('parse_data'):
                     intent = event['parse_data'].get('intent', {}).get('name')
                     if intent:
                         recent_intents.append(intent)
             
-            # Create context-aware prompt for Gemini
             context_prompt = self._create_mental_health_prompt(user_message, recent_intents)
             
-            # Generate response from Gemini
             response = model.generate_content(context_prompt)
             
             if response and response.text:
-                # Ensure response is appropriate and supportive
+  
                 gemini_response = self._filter_and_enhance_response(response.text)
                 dispatcher.utter_message(text=gemini_response)
             else:
@@ -80,8 +73,7 @@ class ActionGetGeminiResponse(Action):
         context = "You are a compassionate mental health companion bot for university students. "
         context += "Your role is to provide emotional support, validate feelings, and offer practical coping strategies. "
         context += "You are NOT a replacement for professional therapy. "
-        
-        # Add context based on recent intents
+
         if 'crisis_support' in recent_intents:
             context += "IMPORTANT: The user may be in crisis. Prioritize safety and encourage professional help. "
         elif 'academic_pressure' in recent_intents:
@@ -100,16 +92,13 @@ class ActionGetGeminiResponse(Action):
     
     def _filter_and_enhance_response(self, response: str) -> str:
         """Filter and enhance Gemini response for mental health context"""
-        
-        # Remove any potentially harmful content
+ 
         filtered_response = response.strip()
-        
-        # Ensure response isn't too long
+    
         if len(filtered_response) > 500:
             sentences = filtered_response.split('. ')
             filtered_response = '. '.join(sentences[:3]) + '.'
-        
-        # Add supportive closing if response seems abrupt
+
         if len(filtered_response) < 50:
             filtered_response += " Remember, I'm here to support you through this."
         
@@ -127,27 +116,21 @@ class ActionMoodTracking(Action):
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
         
         try:
-            # Get mood information from slots
             current_mood = tracker.get_slot("current_mood")
             stress_level = tracker.get_slot("stress_level")
             
-            # Create mood entry
             mood_entry = {
                 "timestamp": datetime.now().isoformat(),
                 "mood": current_mood,
                 "stress_level": stress_level,
                 "session_id": tracker.sender_id
             }
-            
-            # In a production environment, you would save this to a database
-            # For now, we'll log it and provide feedback
+          
             logger.info(f"Mood tracking entry: {mood_entry}")
             
-            # Provide personalized response based on mood
             response = self._generate_mood_response(current_mood, stress_level)
             dispatcher.utter_message(text=response)
             
-            # Suggest follow-up actions based on mood
             if stress_level and stress_level.lower() in ['high', 'very high', 'overwhelming']:
                 dispatcher.utter_message(text="Given your current stress level, would you like me to share some quick relaxation techniques that might help right now?")
             
@@ -192,20 +175,17 @@ class ActionCrisisAssessment(Action):
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
         
         try:
-            # Get the latest user message to assess crisis level
             user_message = tracker.latest_message.get('text', '').lower()
-            
-            # Crisis keywords that indicate immediate danger
+           
             high_risk_keywords = [
                 'kill myself', 'end my life', 'suicide', 'want to die',
                 'hurt myself', 'self harm', 'not worth living', 'better off dead'
             ]
             
-            # Check for high-risk indicators
             is_high_risk = any(keyword in user_message for keyword in high_risk_keywords)
             
             if is_high_risk:
-                # Immediate crisis response
+          
                 crisis_message = (
                     "I'm very concerned about what you've shared. Your life has value and there are people who want to help you right now.\n\n"
                     "🚨 IMMEDIATE RESOURCES:\n"
@@ -216,12 +196,10 @@ class ActionCrisisAssessment(Action):
                 )
                 
                 dispatcher.utter_message(text=crisis_message)
-                
-                # Log crisis situation for follow-up (in production, this would trigger alerts)
+            
                 logger.critical(f"CRISIS SITUATION DETECTED - User: {tracker.sender_id}, Message: {user_message}")
                 
             else:
-                # Lower-risk but still concerning
                 support_message = (
                     "I can hear that you're going through a really difficult time. While I'm here to support you, "
                     "I want to make sure you have access to professional help when you need it.\n\n"
@@ -236,7 +214,6 @@ class ActionCrisisAssessment(Action):
             
         except Exception as e:
             logger.error(f"Error in crisis assessment: {str(e)}")
-            # Default to providing crisis resources
             dispatcher.utter_message(text="If you're having thoughts of hurting yourself, please reach out for help immediately: National Suicide Prevention Lifeline: 14416, or contact your campus counseling center- +91-92056-64737.")
         
         return []
@@ -276,7 +253,6 @@ class ValidateMoodForm(FormValidationAction):
         
         if slot_value:
             slot_lower = str(slot_value).lower()
-            # Check if it's a valid stress level or can be mapped to one
             if any(level in slot_lower for level in valid_levels):
                 return {"stress_level": slot_value}
             elif any(word in slot_lower for word in ['fine', 'okay', 'good', 'calm']):
@@ -299,8 +275,7 @@ class ActionDefaultFallback(Action):
     def run(self, dispatcher: CollectingDispatcher,
             tracker: Tracker,
             domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-        
-        # Try to get a response from Gemini for unrecognized inputs
+
         if model:
             return [FollowupAction("action_get_gemini_response")]
         else:
